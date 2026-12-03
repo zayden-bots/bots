@@ -162,6 +162,7 @@ misc = { git = "https://github.com/zayden-bots/modules" }
 moderation = { git = "https://github.com/zayden-bots/modules" }
 music = { git = "https://github.com/zayden-bots/modules" }
 palworld = { git = "https://github.com/zayden-bots/modules" }
+party = { git = "https://github.com/zayden-bots/modules" }
 patreon = { git = "https://github.com/zayden-bots/modules" }
 reaction-roles = { git = "https://github.com/zayden-bots/modules" }
 suggestions = { git = "https://github.com/zayden-bots/modules" }

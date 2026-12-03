@@ -20,6 +20,7 @@ use misc::MiscModule;
 use moderation::ModerationModule;
 use music::MusicModule;
 use palworld::PalworldModule;
+use party::{PartyModule, Rating};
 use patreon::PatreonModule;
 use reaction_roles::ReactionRolesModule;
 use songbird::Songbird;
@@ -69,7 +70,8 @@ pub async fn module_list(
         .add(AccountsModule::new(Arc::from(cx.config.dashboard_url.as_str())))
         .add(LevelsModule::new(Some(Arc::new(CoinReward))))
         .add(GamblingModule::new())
-        .add(LfgModule::new());
+        .add(LfgModule::new())
+        .add(PartyModule::new(Rating::Teen));
     list.try_add(DeadlockModule::from_config(cx));
     list.add(MarathonModule::from_config(cx)).add(PalworldModule::from_config(cx));
     list.try_add(Destiny2Module::from_config(cx, parent_token));

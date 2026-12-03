@@ -80,3 +80,4 @@ build/
 
 # Deployed config, symlinked from the infra checkout
 /config.toml
+.localonly

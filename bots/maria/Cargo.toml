@@ -17,6 +17,7 @@ workspace = true
 [dependencies]
 ai = { workspace = true }
 bot-runtime = { workspace = true }
+party = { workspace = true }
 zayden-app = { workspace = true }
 zayden-core = { workspace = true }
 
