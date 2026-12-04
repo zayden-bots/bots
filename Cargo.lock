@@ -1518,8 +1518,6 @@ version = "1.0.0"
 dependencies = [
  "async-trait",
  "futures",
- "jiff 1.1.0",
- "moka",
  "reqwest 0.13.5",
  "serenity",
  "sqlx",
@@ -1767,7 +1765,6 @@ version = "1.0.0"
 dependencies = [
  "async-trait",
  "bigdecimal",
- "dashmap",
  "futures",
  "jiff 1.1.0",
  "jiff-cron",
@@ -1909,8 +1906,6 @@ name = "greetings"
 version = "1.0.0"
 dependencies = [
  "async-trait",
- "jiff 1.1.0",
- "moka",
  "rand 0.10.4",
  "reqwest 0.13.5",
  "secrecy",
@@ -3944,6 +3939,7 @@ dependencies = [
  "jiff-sqlx",
  "moka",
  "rand 0.10.4",
+ "reqwest 0.13.5",
  "serde",
  "serde_json",
  "serenity",
