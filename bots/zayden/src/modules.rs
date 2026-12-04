@@ -69,7 +69,7 @@ pub async fn module_list(
         .add(FamilyModule::new())
         .add(AccountsModule::new(Arc::from(cx.config.dashboard_url.as_str())))
         .add(LevelsModule::new(Some(Arc::new(CoinReward))))
-        .add(GamblingModule::new())
+        .add(GamblingModule)
         .add(LfgModule::new())
         .add(PartyModule::new(Rating::Teen));
     list.try_add(DeadlockModule::from_config(cx));
