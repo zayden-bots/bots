@@ -24,6 +24,7 @@ arcade = { workspace = true }
 bot-runtime = { workspace = true }
 deadlock = { workspace = true }
 destiny2 = { workspace = true }
+discover = { workspace = true }
 family = { workspace = true }
 gambling = { workspace = true }
 gold-star = { workspace = true }

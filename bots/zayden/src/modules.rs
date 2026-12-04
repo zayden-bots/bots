@@ -7,6 +7,7 @@ use async_trait::async_trait;
 use bot_runtime::ModuleList;
 use deadlock::DeadlockModule;
 use destiny2::{Destiny2Module, ParentToken};
+use discover::DiscoverModule;
 use family::FamilyModule;
 use gambling::{CoinReward, GamblingModule};
 use gold_star::GoldStarModule;
@@ -73,7 +74,8 @@ pub async fn module_list(
         .add(GamblingModule)
         .add(LfgModule::new())
         .add(PartyModule::new(Rating::Teen))
-        .add(ArcadeModule::new());
+        .add(ArcadeModule::new())
+        .add(DiscoverModule::new());
     list.try_add(DeadlockModule::from_config(cx));
     list.add(MarathonModule::from_config(cx)).add(PalworldModule::from_config(cx));
     list.try_add(Destiny2Module::from_config(cx, parent_token));

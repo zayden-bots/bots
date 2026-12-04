@@ -148,6 +148,7 @@ ai = { git = "https://github.com/zayden-bots/modules" }
 arcade = { git = "https://github.com/zayden-bots/modules" }
 deadlock = { git = "https://github.com/zayden-bots/modules" }
 destiny2 = { git = "https://github.com/zayden-bots/modules" }
+discover = { git = "https://github.com/zayden-bots/modules" }
 family = { git = "https://github.com/zayden-bots/modules" }
 gambling = { git = "https://github.com/zayden-bots/modules" }
 gold-star = { git = "https://github.com/zayden-bots/modules" }
