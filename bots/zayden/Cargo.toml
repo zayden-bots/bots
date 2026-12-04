@@ -20,6 +20,7 @@ workspace = true
 [dependencies]
 accounts = { workspace = true }
 ai = { workspace = true }
+arcade = { workspace = true }
 bot-runtime = { workspace = true }
 deadlock = { workspace = true }
 destiny2 = { workspace = true }

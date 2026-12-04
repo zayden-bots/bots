@@ -2,6 +2,7 @@ use std::sync::Arc;
 
 use accounts::AccountsModule;
 use ai::AiModule;
+use arcade::ArcadeModule;
 use async_trait::async_trait;
 use bot_runtime::ModuleList;
 use deadlock::DeadlockModule;
@@ -71,7 +72,8 @@ pub async fn module_list(
         .add(LevelsModule::new(Some(Arc::new(CoinReward))))
         .add(GamblingModule)
         .add(LfgModule::new())
-        .add(PartyModule::new(Rating::Teen));
+        .add(PartyModule::new(Rating::Teen))
+        .add(ArcadeModule::new());
     list.try_add(DeadlockModule::from_config(cx));
     list.add(MarathonModule::from_config(cx)).add(PalworldModule::from_config(cx));
     list.try_add(Destiny2Module::from_config(cx, parent_token));
