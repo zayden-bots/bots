@@ -5,6 +5,7 @@ use ai::AiModule;
 use arcade::ArcadeModule;
 use async_trait::async_trait;
 use bot_runtime::ModuleList;
+use counting::CountingModule;
 use deadlock::DeadlockModule;
 use destiny2::{Destiny2Module, ParentToken};
 use discover::DiscoverModule;
@@ -75,6 +76,7 @@ pub async fn module_list(
         .add(LfgModule::new())
         .add(PartyModule::new(Rating::Teen))
         .add(ArcadeModule::new())
+        .add(CountingModule::new())
         .add(DiscoverModule::new());
     list.try_add(DeadlockModule::from_config(cx));
     list.add(MarathonModule::from_config(cx)).add(PalworldModule::from_config(cx));
