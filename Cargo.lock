@@ -5,7 +5,7 @@ version = 4
 [[package]]
 name = "accounts"
 version = "1.0.0"
-source = "git+https://github.com/zayden-bots/modules#4cd300f79dcf745519da2844b1eda986e0752cc0"
+source = "git+https://github.com/zayden-bots/modules#412a59d53cf43eda7965d00b97212e439b8e0471"
 dependencies = [
  "async-trait",
  "jiff 1.1.1",
@@ -131,7 +131,7 @@ dependencies = [
 [[package]]
 name = "ai"
 version = "1.0.0"
-source = "git+https://github.com/zayden-bots/modules#4cd300f79dcf745519da2844b1eda986e0752cc0"
+source = "git+https://github.com/zayden-bots/modules#412a59d53cf43eda7965d00b97212e439b8e0471"
 dependencies = [
  "async-openai",
  "async-trait",
@@ -214,7 +214,7 @@ dependencies = [
 [[package]]
 name = "arcade"
 version = "1.0.0"
-source = "git+https://github.com/zayden-bots/modules#4cd300f79dcf745519da2844b1eda986e0752cc0"
+source = "git+https://github.com/zayden-bots/modules#412a59d53cf43eda7965d00b97212e439b8e0471"
 dependencies = [
  "async-trait",
  "jiff 1.1.1",
@@ -663,9 +663,9 @@ dependencies = [
 
 [[package]]
 name = "chrono"
-version = "0.4.45"
+version = "0.4.46"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "1aa79e62e7697b8e29b513a68abacf485adcd1fe8284a4316c5ae868e6633327"
+checksum = "5431821880927e54cba8ee9780c01a498b96e7ae3e8fc9916bdd85c073c1e8cb"
 dependencies = [
  "iana-time-zone",
  "js-sys",
@@ -776,7 +776,7 @@ checksum = "7f8f80099a98041a3d1622845c271458a2d73e688351bf3cb999266764b81d48"
 [[package]]
 name = "counting"
 version = "1.0.0"
-source = "git+https://github.com/zayden-bots/modules#4cd300f79dcf745519da2844b1eda986e0752cc0"
+source = "git+https://github.com/zayden-bots/modules#412a59d53cf43eda7965d00b97212e439b8e0471"
 dependencies = [
  "async-trait",
  "jiff 1.1.1",
@@ -1124,7 +1124,7 @@ dependencies = [
 [[package]]
 name = "deadlock"
 version = "1.0.0"
-source = "git+https://github.com/zayden-bots/modules#4cd300f79dcf745519da2844b1eda986e0752cc0"
+source = "git+https://github.com/zayden-bots/modules#412a59d53cf43eda7965d00b97212e439b8e0471"
 dependencies = [
  "async-trait",
  "deadlock-api",
@@ -1241,7 +1241,7 @@ dependencies = [
 [[package]]
 name = "destiny2"
 version = "1.0.0"
-source = "git+https://github.com/zayden-bots/modules#4cd300f79dcf745519da2844b1eda986e0752cc0"
+source = "git+https://github.com/zayden-bots/modules#412a59d53cf43eda7965d00b97212e439b8e0471"
 dependencies = [
  "async-trait",
  "bungie-api",
@@ -1295,7 +1295,7 @@ dependencies = [
 [[package]]
 name = "discover"
 version = "1.0.0"
-source = "git+https://github.com/zayden-bots/modules#4cd300f79dcf745519da2844b1eda986e0752cc0"
+source = "git+https://github.com/zayden-bots/modules#412a59d53cf43eda7965d00b97212e439b8e0471"
 dependencies = [
  "async-trait",
  "jiff 1.1.1",
@@ -1584,7 +1584,7 @@ dependencies = [
 [[package]]
 name = "family"
 version = "1.0.0"
-source = "git+https://github.com/zayden-bots/modules#4cd300f79dcf745519da2844b1eda986e0752cc0"
+source = "git+https://github.com/zayden-bots/modules#412a59d53cf43eda7965d00b97212e439b8e0471"
 dependencies = [
  "async-trait",
  "futures",
@@ -1884,7 +1884,7 @@ dependencies = [
 [[package]]
 name = "gambling"
 version = "1.0.0"
-source = "git+https://github.com/zayden-bots/modules#4cd300f79dcf745519da2844b1eda986e0752cc0"
+source = "git+https://github.com/zayden-bots/modules#412a59d53cf43eda7965d00b97212e439b8e0471"
 dependencies = [
  "async-trait",
  "bigdecimal",
@@ -2003,7 +2003,7 @@ dependencies = [
 [[package]]
 name = "gold-star"
 version = "1.0.0"
-source = "git+https://github.com/zayden-bots/modules#4cd300f79dcf745519da2844b1eda986e0752cc0"
+source = "git+https://github.com/zayden-bots/modules#412a59d53cf43eda7965d00b97212e439b8e0471"
 dependencies = [
  "async-trait",
  "jiff 1.1.1",
@@ -2028,7 +2028,7 @@ dependencies = [
 [[package]]
 name = "greetings"
 version = "1.0.0"
-source = "git+https://github.com/zayden-bots/modules#4cd300f79dcf745519da2844b1eda986e0752cc0"
+source = "git+https://github.com/zayden-bots/modules#412a59d53cf43eda7965d00b97212e439b8e0471"
 dependencies = [
  "async-trait",
  "rand 0.10.5",
@@ -2256,7 +2256,7 @@ dependencies = [
 [[package]]
 name = "honeypot"
 version = "1.0.0"
-source = "git+https://github.com/zayden-bots/modules#4cd300f79dcf745519da2844b1eda986e0752cc0"
+source = "git+https://github.com/zayden-bots/modules#412a59d53cf43eda7965d00b97212e439b8e0471"
 dependencies = [
  "async-trait",
  "moderation",
@@ -2272,7 +2272,7 @@ dependencies = [
 [[package]]
 name = "hosting"
 version = "1.0.0"
-source = "git+https://github.com/zayden-bots/modules#4cd300f79dcf745519da2844b1eda986e0752cc0"
+source = "git+https://github.com/zayden-bots/modules#412a59d53cf43eda7965d00b97212e439b8e0471"
 dependencies = [
  "async-trait",
  "jiff 1.1.1",
@@ -2722,7 +2722,7 @@ checksum = "3bd1574e617a9a6c1f8f8181bd7e841e1f20e4277607ef28945765188d6284d4"
 [[package]]
 name = "jellyfin"
 version = "1.0.0"
-source = "git+https://github.com/zayden-bots/modules#4cd300f79dcf745519da2844b1eda986e0752cc0"
+source = "git+https://github.com/zayden-bots/modules#412a59d53cf43eda7965d00b97212e439b8e0471"
 dependencies = [
  "async-trait",
  "futures",
@@ -2992,7 +2992,7 @@ dependencies = [
 [[package]]
 name = "levels"
 version = "1.0.0"
-source = "git+https://github.com/zayden-bots/modules#4cd300f79dcf745519da2844b1eda986e0752cc0"
+source = "git+https://github.com/zayden-bots/modules#412a59d53cf43eda7965d00b97212e439b8e0471"
 dependencies = [
  "async-trait",
  "jiff 1.1.1",
@@ -3008,7 +3008,7 @@ dependencies = [
 [[package]]
 name = "lfg"
 version = "1.0.0"
-source = "git+https://github.com/zayden-bots/modules#4cd300f79dcf745519da2844b1eda986e0752cc0"
+source = "git+https://github.com/zayden-bots/modules#412a59d53cf43eda7965d00b97212e439b8e0471"
 dependencies = [
  "async-trait",
  "futures",
@@ -3303,7 +3303,7 @@ dependencies = [
 [[package]]
 name = "llamad2"
 version = "1.0.0"
-source = "git+https://github.com/zayden-bots/modules#4cd300f79dcf745519da2844b1eda986e0752cc0"
+source = "git+https://github.com/zayden-bots/modules#412a59d53cf43eda7965d00b97212e439b8e0471"
 dependencies = [
  "async-trait",
  "dashmap",
@@ -3376,7 +3376,7 @@ checksum = "4050469837a6ff301cd14c1f8f24f88549e6d548f24f64e2148eb0f72cebc51f"
 [[package]]
 name = "marathon"
 version = "1.0.0"
-source = "git+https://github.com/zayden-bots/modules#4cd300f79dcf745519da2844b1eda986e0752cc0"
+source = "git+https://github.com/zayden-bots/modules#412a59d53cf43eda7965d00b97212e439b8e0471"
 dependencies = [
  "async-trait",
  "futures",
@@ -3570,7 +3570,7 @@ dependencies = [
 [[package]]
 name = "misc"
 version = "1.0.0"
-source = "git+https://github.com/zayden-bots/modules#4cd300f79dcf745519da2844b1eda986e0752cc0"
+source = "git+https://github.com/zayden-bots/modules#412a59d53cf43eda7965d00b97212e439b8e0471"
 dependencies = [
  "async-trait",
  "rand 0.10.5",
@@ -3582,7 +3582,7 @@ dependencies = [
 [[package]]
 name = "moderation"
 version = "1.0.0"
-source = "git+https://github.com/zayden-bots/modules#4cd300f79dcf745519da2844b1eda986e0752cc0"
+source = "git+https://github.com/zayden-bots/modules#412a59d53cf43eda7965d00b97212e439b8e0471"
 dependencies = [
  "async-trait",
  "jiff 1.1.1",
@@ -3630,7 +3630,7 @@ checksum = "743fb55ba31b18fb1ecef6bdc9aa2743314978ac084044301a7eee33fb99a20d"
 [[package]]
 name = "music"
 version = "1.0.0"
-source = "git+https://github.com/zayden-bots/modules#4cd300f79dcf745519da2844b1eda986e0752cc0"
+source = "git+https://github.com/zayden-bots/modules#412a59d53cf43eda7965d00b97212e439b8e0471"
 dependencies = [
  "async-trait",
  "dashmap",
@@ -3984,7 +3984,7 @@ dependencies = [
 [[package]]
 name = "palworld"
 version = "1.0.0"
-source = "git+https://github.com/zayden-bots/modules#4cd300f79dcf745519da2844b1eda986e0752cc0"
+source = "git+https://github.com/zayden-bots/modules#412a59d53cf43eda7965d00b97212e439b8e0471"
 dependencies = [
  "async-trait",
  "flate2",
@@ -4089,7 +4089,7 @@ dependencies = [
 [[package]]
 name = "party"
 version = "1.0.0"
-source = "git+https://github.com/zayden-bots/modules#4cd300f79dcf745519da2844b1eda986e0752cc0"
+source = "git+https://github.com/zayden-bots/modules#412a59d53cf43eda7965d00b97212e439b8e0471"
 dependencies = [
  "async-trait",
  "jiff 1.1.1",
@@ -4117,7 +4117,7 @@ checksum = "2ee67f1008b1ba2321834326597b8e186293b049a023cdef258527550b9935b4"
 [[package]]
 name = "patreon"
 version = "1.0.0"
-source = "git+https://github.com/zayden-bots/modules#4cd300f79dcf745519da2844b1eda986e0752cc0"
+source = "git+https://github.com/zayden-bots/modules#412a59d53cf43eda7965d00b97212e439b8e0471"
 dependencies = [
  "async-trait",
  "ego-tree",
@@ -4785,7 +4785,7 @@ dependencies = [
 [[package]]
 name = "reaction-roles"
 version = "1.0.0"
-source = "git+https://github.com/zayden-bots/modules#4cd300f79dcf745519da2844b1eda986e0752cc0"
+source = "git+https://github.com/zayden-bots/modules#412a59d53cf43eda7965d00b97212e439b8e0471"
 dependencies = [
  "async-trait",
  "serenity",
@@ -5120,9 +5120,9 @@ dependencies = [
 
 [[package]]
 name = "rubato"
-version = "5.1.0"
+version = "5.1.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "6b4da228e06632d025557f798114057cf27a4c6a71d40024c84d6db82fa5ef4a"
+checksum = "bea0c5a5abf647b38a9b1965cc00189af6a9988721a04e87a71c1721ea2ebff1"
 dependencies = [
  "audioadapter",
  "audioadapter-buffers",
@@ -5521,7 +5521,7 @@ dependencies = [
 [[package]]
 name = "serenity"
 version = "0.12.5"
-source = "git+https://github.com/serenity-rs/serenity?branch=next#8498b3a9b8a995455d266c08b27caa76eebc7a57"
+source = "git+https://github.com/serenity-rs/serenity?branch=next#ff9c0da61af054a8c0eb08f98f1e5d433fec1f35"
 dependencies = [
  "aformat",
  "arrayvec",
@@ -5685,9 +5685,9 @@ dependencies = [
 
 [[package]]
 name = "siphasher"
-version = "1.0.4"
+version = "1.0.5"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "33f4fe9184a62d842c9ef383018f3306d8ba224fd9d836f56d7288308847c256"
+checksum = "54b968a05db2b6e4775083dace666558c5ebb5fce602385006c48dfe8d68454e"
 
 [[package]]
 name = "sketches-ddsketch"
@@ -6154,7 +6154,7 @@ checksum = "13c2bddecc57b384dee18652358fb23172facb8a2c51ccc10d74c157bdea3292"
 [[package]]
 name = "suggestions"
 version = "1.0.0"
-source = "git+https://github.com/zayden-bots/modules#4cd300f79dcf745519da2844b1eda986e0752cc0"
+source = "git+https://github.com/zayden-bots/modules#412a59d53cf43eda7965d00b97212e439b8e0471"
 dependencies = [
  "async-trait",
  "futures",
@@ -6336,7 +6336,7 @@ checksum = "7b2093cf4c8eb1e67749a6762251bc9cd836b6fc171623bd0a9d324d37af2417"
 [[package]]
 name = "temp-voice"
 version = "1.0.0"
-source = "git+https://github.com/zayden-bots/modules#4cd300f79dcf745519da2844b1eda986e0752cc0"
+source = "git+https://github.com/zayden-bots/modules#412a59d53cf43eda7965d00b97212e439b8e0471"
 dependencies = [
  "async-trait",
  "dashmap",
@@ -6441,7 +6441,7 @@ dependencies = [
 [[package]]
 name = "ticket"
 version = "1.0.0"
-source = "git+https://github.com/zayden-bots/modules#4cd300f79dcf745519da2844b1eda986e0752cc0"
+source = "git+https://github.com/zayden-bots/modules#412a59d53cf43eda7965d00b97212e439b8e0471"
 dependencies = [
  "ai",
  "async-trait",
@@ -7091,7 +7091,7 @@ checksum = "accd4ea62f7bb7a82fe23066fb0957d48ef677f6eeb8215f372f52e48bb32426"
 [[package]]
 name = "verify"
 version = "1.0.0"
-source = "git+https://github.com/zayden-bots/modules#4cd300f79dcf745519da2844b1eda986e0752cc0"
+source = "git+https://github.com/zayden-bots/modules#412a59d53cf43eda7965d00b97212e439b8e0471"
 dependencies = [
  "async-trait",
  "serenity",
@@ -7223,7 +7223,7 @@ dependencies = [
 [[package]]
 name = "watch"
 version = "1.0.0"
-source = "git+https://github.com/zayden-bots/modules#4cd300f79dcf745519da2844b1eda986e0752cc0"
+source = "git+https://github.com/zayden-bots/modules#412a59d53cf43eda7965d00b97212e439b8e0471"
 dependencies = [
  "ai",
  "async-trait",
@@ -7722,7 +7722,7 @@ dependencies = [
 [[package]]
 name = "youtube"
 version = "1.0.0"
-source = "git+https://github.com/zayden-bots/modules#4cd300f79dcf745519da2844b1eda986e0752cc0"
+source = "git+https://github.com/zayden-bots/modules#412a59d53cf43eda7965d00b97212e439b8e0471"
 dependencies = [
  "async-trait",
  "futures",
