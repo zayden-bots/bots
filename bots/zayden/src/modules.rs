@@ -10,7 +10,7 @@ use deadlock::DeadlockModule;
 use destiny2::{Destiny2Module, ParentToken};
 use discover::DiscoverModule;
 use family::FamilyModule;
-use gambling::{CoinReward, GamblingModule};
+use gambling::GamblingModule;
 use gold_star::GoldStarModule;
 use greetings::GreetingsModule;
 use honeypot::HoneypotModule;
@@ -71,7 +71,7 @@ pub async fn module_list(
         .add(VerifyModule::new())
         .add(FamilyModule::new())
         .add(AccountsModule::new(Arc::from(cx.config.dashboard_url.as_str())))
-        .add(LevelsModule::new(Some(Arc::new(CoinReward))))
+        .add(LevelsModule::new())
         .add(GamblingModule)
         .add(LfgModule::new())
         .add(PartyModule::new(Rating::Teen))
