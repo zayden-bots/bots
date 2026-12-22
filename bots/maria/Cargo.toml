@@ -21,6 +21,7 @@ workspace = true
 ai = { workspace = true }
 bot-runtime = { workspace = true }
 leaderboard = { workspace = true }
+milestones = { workspace = true }
 party = { workspace = true }
 punishment = { workspace = true }
 zayden-app = { workspace = true }

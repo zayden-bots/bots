@@ -163,12 +163,14 @@ levels = { git = "https://github.com/zayden-bots/modules" }
 lfg = { git = "https://github.com/zayden-bots/modules" }
 llamad2 = { git = "https://github.com/zayden-bots/modules" }
 marathon = { git = "https://github.com/zayden-bots/modules" }
+milestones = { git = "https://github.com/zayden-bots/modules" }
 misc = { git = "https://github.com/zayden-bots/modules" }
 moderation = { git = "https://github.com/zayden-bots/modules" }
 music = { git = "https://github.com/zayden-bots/modules" }
 palworld = { git = "https://github.com/zayden-bots/modules" }
 party = { git = "https://github.com/zayden-bots/modules" }
 patreon = { git = "https://github.com/zayden-bots/modules" }
+punishment = { git = "https://github.com/zayden-bots/modules" }
 reaction-roles = { git = "https://github.com/zayden-bots/modules" }
 suggestions = { git = "https://github.com/zayden-bots/modules" }
 temp-voice = { git = "https://github.com/zayden-bots/modules" }

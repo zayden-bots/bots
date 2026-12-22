@@ -28,6 +28,9 @@ use zayden_core::{Capabilities, Identity, ModuleCtx};
 const GUILD: GuildId = GuildId::new(1_234_567_890);
 
 const FRAGMENTS: &[&str] = &[
+    "admin milestones add",
+    "admin milestones list",
+    "admin milestones remove",
     "admin punish",
     "admin qotd",
     "admin trivia",

@@ -1,6 +1,7 @@
 use ai::AiModule;
 use bot_runtime::{Assembly, BotError, ModuleList};
 use leaderboard::LeaderboardModule;
+use milestones::MilestonesModule;
 use party::{PartyModule, Rating};
 use punishment::PunishmentModule;
 use zayden_core::ModuleCtx;
@@ -12,6 +13,7 @@ pub fn assemble(cx: &ModuleCtx<'_>) -> Result<Assembly, BotError> {
     list.try_add(AiModule::from_config(cx, persona::PERSONA, persona::WORLD));
     list.add(PartyModule::new(Rating::Adult));
     list.add(LeaderboardModule::new());
+    list.add(MilestonesModule::new());
     list.add(PunishmentModule::new());
     list.finish()
 }

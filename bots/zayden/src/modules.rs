@@ -20,6 +20,7 @@ use leaderboard::LeaderboardModule;
 use levels::LevelsModule;
 use lfg::LfgModule;
 use marathon::MarathonModule;
+use milestones::MilestonesModule;
 use misc::MiscModule;
 use moderation::ModerationModule;
 use music::MusicModule;
@@ -79,7 +80,8 @@ pub async fn module_list(
         .add(ArcadeModule::new())
         .add(CountingModule::new())
         .add(DiscoverModule::new())
-        .add(LeaderboardModule::new());
+        .add(LeaderboardModule::new())
+        .add(MilestonesModule::new());
     list.try_add(DeadlockModule::from_config(cx));
     list.add(MarathonModule::from_config(cx)).add(PalworldModule::from_config(cx));
     list.try_add(Destiny2Module::from_config(cx, parent_token));
