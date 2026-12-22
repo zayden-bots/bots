@@ -146,6 +146,7 @@ redundant_pub_crate = "allow"
 accounts = { git = "https://github.com/zayden-bots/modules" }
 ai = { git = "https://github.com/zayden-bots/modules" }
 arcade = { git = "https://github.com/zayden-bots/modules" }
+contracts = { git = "https://github.com/zayden-bots/modules" }
 counting = { git = "https://github.com/zayden-bots/modules" }
 deadlock = { git = "https://github.com/zayden-bots/modules" }
 destiny2 = { git = "https://github.com/zayden-bots/modules" }
@@ -157,6 +158,7 @@ greetings = { git = "https://github.com/zayden-bots/modules" }
 honeypot = { git = "https://github.com/zayden-bots/modules" }
 hosting = { git = "https://github.com/zayden-bots/modules" }
 jellyfin = { git = "https://github.com/zayden-bots/modules" }
+leaderboard = { git = "https://github.com/zayden-bots/modules" }
 levels = { git = "https://github.com/zayden-bots/modules" }
 lfg = { git = "https://github.com/zayden-bots/modules" }
 llamad2 = { git = "https://github.com/zayden-bots/modules" }
@@ -188,6 +190,9 @@ serenity = { git = "https://github.com/serenity-rs/serenity", branch = "next", d
 ] }
 songbird = { git = "https://github.com/serenity-rs/songbird", branch = "serenity-next", default-features = false }
 
+# -- Serialization
+serde_json = { version = "*", default-features = false }
+
 # -- Dates and times
 
 # -- Database
@@ -204,6 +209,9 @@ tokio = { version = "*", default-features = false }
 
 # -- Observability
 tracing = { version = "*", default-features = false }
+
+# -- Encryption
+secrecy = { version = "*", default-features = false }
 
 
 [profile.dev]

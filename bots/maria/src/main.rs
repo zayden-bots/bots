@@ -1,7 +1,5 @@
+use maria::modules;
 use zayden_app::applications::Slot;
-
-mod modules;
-mod persona;
 
 #[tokio::main]
 async fn main() -> bot_runtime::Result<()> {

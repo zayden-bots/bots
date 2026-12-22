@@ -16,6 +16,7 @@ use greetings::GreetingsModule;
 use honeypot::HoneypotModule;
 use hosting::HostingModule;
 use jellyfin::JellyfinModule;
+use leaderboard::LeaderboardModule;
 use levels::LevelsModule;
 use lfg::LfgModule;
 use marathon::MarathonModule;
@@ -77,7 +78,8 @@ pub async fn module_list(
         .add(PartyModule::new(Rating::Teen))
         .add(ArcadeModule::new())
         .add(CountingModule::new())
-        .add(DiscoverModule::new());
+        .add(DiscoverModule::new())
+        .add(LeaderboardModule::new());
     list.try_add(DeadlockModule::from_config(cx));
     list.add(MarathonModule::from_config(cx)).add(PalworldModule::from_config(cx));
     list.try_add(Destiny2Module::from_config(cx, parent_token));
