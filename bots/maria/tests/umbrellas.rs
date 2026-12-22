@@ -28,6 +28,7 @@ use zayden_core::{Capabilities, Identity, ModuleCtx};
 const GUILD: GuildId = GuildId::new(1_234_567_890);
 
 const FRAGMENTS: &[&str] = &[
+    "admin punish",
     "admin qotd",
     "admin trivia",
     "fun 8ball",
@@ -50,7 +51,7 @@ const FRAGMENTS: &[&str] = &[
     "top trivia",
 ];
 
-const COMMANDS: &[&str] = &["Report GIF", "admin", "fun", "play", "top"];
+const COMMANDS: &[&str] = &["Report GIF", "admin", "fun", "play", "punish", "top"];
 
 const REMOVED: &[&str] = &[
     "8ball",
