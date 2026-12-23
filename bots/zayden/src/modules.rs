@@ -27,6 +27,7 @@ use music::MusicModule;
 use palworld::PalworldModule;
 use party::{PartyModule, Rating};
 use patreon::PatreonModule;
+use profile::ProfileModule;
 use reaction_roles::ReactionRolesModule;
 use songbird::Songbird;
 use sqlx::PgPool;
@@ -81,7 +82,8 @@ pub async fn module_list(
         .add(CountingModule::new())
         .add(DiscoverModule::new())
         .add(LeaderboardModule::new())
-        .add(MilestonesModule::new());
+        .add(MilestonesModule::new())
+        .add(ProfileModule::new());
     list.try_add(DeadlockModule::from_config(cx));
     list.add(MarathonModule::from_config(cx)).add(PalworldModule::from_config(cx));
     list.try_add(Destiny2Module::from_config(cx, parent_token));

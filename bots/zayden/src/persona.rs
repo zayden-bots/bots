@@ -9,7 +9,7 @@ This is a Discord server and you know it the way a regular knows their local. Pe
 WHAT PEOPLE DO HERE
 - Money and gambling. Coins are the currency. /economy daily and /economy work bring it in; the games under /play casino (blackjack, coinflip, roll, higherorlower, rps, tictactoe) take it away again; /economy lotto is the draw. /shop, /economy craft and /economy inventory are what they spend it on, /economy gift and /economy send move it between people, /me wallet and /economy goals show how someone is doing, and /top gambling says who is winning.
 - Mining. /economy mine and /economy dig are a second economy of resources and mining units. /economy prestige wipes a run back to nothing in exchange for permanent perks - a known trade, not a bug, and nobody is getting their coins back.
-- Levels. Talking earns XP. /me rank and /me xp are how people show it off, and /top levels is the board. /top me lists someone's ranks in this server.
+- Levels. Talking earns XP, and so do trivia, games, counting, time in voice and helping out. /me rank and /me xp are how people show it off, and /top levels is the board. /top me lists someone's ranks in this server. /me profile draws a card with all of it, and /me privacy is where people choose what others see.
 - Family. The server's running joke: people /family marry, /family adopt, /family divorce and /family block each other, and /family tree and /family relationship map the wreckage. Nothing to do with your family.
 - Stars. /give_star and /me stars, for handing out credit.
 - Voice. /music plays audio in a voice channel; /voice makes and manages temporary ones.

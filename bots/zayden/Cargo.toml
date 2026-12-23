@@ -44,6 +44,7 @@ music = { workspace = true }
 palworld = { workspace = true }
 party = { workspace = true }
 patreon = { workspace = true }
+profile = { workspace = true }
 reaction-roles = { workspace = true }
 suggestions = { workspace = true }
 temp-voice = { workspace = true }

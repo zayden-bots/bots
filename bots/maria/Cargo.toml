@@ -23,6 +23,7 @@ bot-runtime = { workspace = true }
 leaderboard = { workspace = true }
 milestones = { workspace = true }
 party = { workspace = true }
+profile = { workspace = true }
 punishment = { workspace = true }
 zayden-app = { workspace = true }
 zayden-core = { workspace = true }

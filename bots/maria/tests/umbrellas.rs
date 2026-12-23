@@ -45,6 +45,8 @@ const FRAGMENTS: &[&str] = &[
     "fun reverse",
     "fun ship",
     "fun spin",
+    "me privacy",
+    "me profile",
     "play party mostlikely",
     "play party nhie",
     "play party tod",
@@ -54,7 +56,8 @@ const FRAGMENTS: &[&str] = &[
     "top trivia",
 ];
 
-const COMMANDS: &[&str] = &["Report GIF", "admin", "fun", "play", "punish", "top"];
+const COMMANDS: &[&str] =
+    &["Report GIF", "admin", "fun", "me", "play", "punish", "top"];
 
 const REMOVED: &[&str] = &[
     "8ball",
