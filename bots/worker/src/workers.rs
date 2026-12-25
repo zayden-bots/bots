@@ -1,5 +1,6 @@
 use std::sync::Arc;
 
+use activity::ActivityWorker;
 use bot_runtime::BotError;
 use bot_runtime::worker::{WorkerAssembly, WorkerList};
 use deadlock::DeadlockWorker;
@@ -15,6 +16,7 @@ use youtube::YoutubeWorker;
 use zayden_core::WorkerModuleCtx;
 
 use crate::guild_retention::GuildRetentionCron;
+use crate::ledger::projections;
 
 pub(crate) fn assemble(
     cx: &WorkerModuleCtx<'_>,
@@ -33,6 +35,7 @@ pub(crate) fn assemble(
         .add(JellyfinWorker::new(jellyfin.as_ref().map(Arc::clone)))
         .add(WatchWorker::new(jellyfin))
         .add(HostingWorker::from_config(cx))
+        .add(ActivityWorker::new(projections()))
         .job(GuildRetentionCron::worker_job(
             Arc::clone(cx.app),
             patreon_app,

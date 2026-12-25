@@ -67,7 +67,8 @@ Each bot wires a module list into `bot-runtime`.
 and no `DISCORD_TOKEN`. It runs the migrations, then the scheduled jobs that
 used to run only in the Zayden bot: youtube, patreon, marathon, deadlock,
 destiny2, gambling (stamina), ticket (gc), jellyfin, watch and hosting, plus the
-daily guild retention purge.
+daily guild retention purge and the nightly check of every total against the
+activity ledger.
 
 Broadcasts go through per-channel Discord webhooks owned by each bot. When a
 channel has no healthy webhook, and for DMs, the worker queues a task that the
@@ -79,7 +80,12 @@ start without it).
 
 ```bash
 cargo run -p worker
+cargo run -p worker -- ledger check     # list totals that don't match the ledger; exits 1 if any
+cargo run -p worker -- ledger rebuild   # make them match
 ```
+
+`ledger rebuild` trusts the ledger. What a binary from before the ledger wrote
+after migration 0107 isn't in it and is lost.
 
 Both binaries run migrations, so deploy the bot and the worker together; see
 `../infra/README.md`.

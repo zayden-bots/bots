@@ -15,12 +15,17 @@ path = "src/main.rs"
 workspace = true
 
 [dependencies]
+activity = { workspace = true }
 bot-runtime = { workspace = true }
+contracts = { workspace = true }
+counting = { workspace = true }
 deadlock = { workspace = true }
 destiny2 = { workspace = true }
 gambling = { workspace = true }
+gold-star = { workspace = true }
 hosting = { workspace = true }
 jellyfin = { workspace = true }
+levels = { workspace = true }
 marathon = { workspace = true }
 patreon = { workspace = true }
 ticket = { workspace = true }
@@ -29,5 +34,6 @@ youtube = { workspace = true }
 zayden-app = { workspace = true }
 zayden-core = { workspace = true }
 
+sqlx = { workspace = true }
 tokio = { workspace = true, features = ["macros", "rt-multi-thread"] }
 tracing = { workspace = true }

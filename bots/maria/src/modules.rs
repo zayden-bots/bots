@@ -1,3 +1,4 @@
+use activity::ActivityModule;
 use ai::AiModule;
 use bot_runtime::{Assembly, BotError, ModuleList};
 use leaderboard::LeaderboardModule;
@@ -17,5 +18,6 @@ pub fn assemble(cx: &ModuleCtx<'_>) -> Result<Assembly, BotError> {
     list.add(MilestonesModule::new());
     list.add(ProfileModule::new());
     list.add(PunishmentModule::new());
+    list.add(ActivityModule);
     list.finish()
 }

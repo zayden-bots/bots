@@ -1,6 +1,7 @@
 use std::sync::Arc;
 
 use accounts::AccountsModule;
+use activity::ActivityModule;
 use ai::AiModule;
 use arcade::ArcadeModule;
 use async_trait::async_trait;
@@ -83,7 +84,8 @@ pub async fn module_list(
         .add(DiscoverModule::new())
         .add(LeaderboardModule::new())
         .add(MilestonesModule::new())
-        .add(ProfileModule::new());
+        .add(ProfileModule::new())
+        .add(ActivityModule);
     list.try_add(DeadlockModule::from_config(cx));
     list.add(MarathonModule::from_config(cx)).add(PalworldModule::from_config(cx));
     list.try_add(Destiny2Module::from_config(cx, parent_token));
