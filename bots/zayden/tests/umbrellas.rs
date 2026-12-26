@@ -26,7 +26,7 @@ use zayden_app::config::BotConfig;
 use zayden_app::modules::{ModuleStates, find, validate};
 use zayden_app::state::AppState;
 use zayden_core::fragment::{check_limits, fragment_path};
-use zayden_core::{Capabilities, Identity, ModuleCtx};
+use zayden_core::{Capabilities, Guard, IdMatch, Identity, ModuleCtx, StaffLevel};
 
 const GUILD: GuildId = GuildId::new(1_234_567_890);
 
@@ -74,6 +74,7 @@ const FRAGMENTS: &[&str] = &[
     "me xp",
     "moderator infraction",
     "moderator logs",
+    "moderator restrict",
     "moderator rules",
     "play arcade hangman",
     "play arcade scramble",
@@ -217,6 +218,116 @@ const BOARDS: &[&str] = &[
     "levels.voice",
     "levels.xp",
     "party.trivia",
+];
+
+/// An id of each button and menu, and who may use it. For `InHandler`, make sure the
+/// handler really checks.
+const COMPONENTS: &[(&str, Guard)] = &[
+    ("accounts_unlink:steam", Guard::Anyone),
+    ("accounts_unlink_cancel", Guard::Anyone),
+    ("adopt_accept", Guard::InHandler),
+    ("adopt_decline", Guard::InHandler),
+    ("arcade:hm:0000000000000001:0000:0000000:q", Guard::InHandler),
+    ("arcade:pie:a:0000000000000001", Guard::Anyone),
+    ("blackjack_hit", Guard::Invoker),
+    ("discover:", Guard::Anyone),
+    ("hol_higher", Guard::Invoker),
+    ("hosting_cancel:1", Guard::InHandler),
+    ("hosting_confirm:1", Guard::InHandler),
+    ("hosting_order:game", Guard::Anyone),
+    ("jellyfin_link_cancel:1", Guard::InHandler),
+    ("lb:", Guard::Anyone),
+    ("lfg_alternative", Guard::Anyone),
+    ("lfg_copy", Guard::InHandler),
+    ("lfg_delete", Guard::InHandler),
+    ("lfg_edit", Guard::InHandler),
+    ("lfg_join", Guard::Anyone),
+    ("lfg_kick", Guard::InHandler),
+    ("lfg_kick_menu", Guard::InHandler),
+    ("lfg_leave", Guard::Anyone),
+    ("lfg_settings", Guard::InHandler),
+    ("lfg_tags_add", Guard::InHandler),
+    ("lfg_tags_remove", Guard::InHandler),
+    ("marry_accept", Guard::InHandler),
+    ("marry_decline", Guard::InHandler),
+    ("modlogs:", Guard::InHandler),
+    ("music_control:skip", Guard::InHandler),
+    ("music_queue_page:1", Guard::Anyone),
+    ("party:emote:report", Guard::Anyone),
+    ("party:f:0000000000000001", Guard::Anyone),
+    ("party:ml:0000000000000001:join", Guard::Anyone),
+    ("party:ml:0000000000000001:start", Guard::InHandler),
+    ("party:ml:0000000000000001:vote", Guard::Anyone),
+    ("party:nhie:0000000000000001:have", Guard::Anyone),
+    ("party:nhie:next", Guard::Anyone),
+    ("party:spin:again", Guard::Anyone),
+    ("party:tod:random", Guard::Anyone),
+    ("party:tod:skip:dare", Guard::Anyone),
+    ("party:tod:truth", Guard::Anyone),
+    ("party:trivia:0000000000000001:0", Guard::Anyone),
+    (
+        "party:trivia:0000000000000001:mark:0000000000000001:c",
+        Guard::Staff(StaffLevel::Manager),
+    ),
+    ("party:trivia:0000000000000001:next", Guard::InHandler),
+    ("party:trivia:0000000000000001:open", Guard::Anyone),
+    ("party:trivia:0000000000000001:reveal", Guard::InHandler),
+    ("party:wyr:0000000000000001:a", Guard::Anyone),
+    ("party:wyr:next", Guard::Anyone),
+    ("prestige_cancel", Guard::Invoker),
+    ("prestige_confirm", Guard::Invoker),
+    ("profile_privacy", Guard::Anyone),
+    ("shop_next", Guard::Anyone),
+    ("suggestions_accept", Guard::Staff(StaffLevel::Moderator)),
+    ("suggestions_reject", Guard::Staff(StaffLevel::Moderator)),
+    ("support_close", Guard::InHandler),
+    ("support_faq", Guard::Anyone),
+    ("support_solved", Guard::InHandler),
+    ("support_still_open", Guard::InHandler),
+    ("support_ticket", Guard::Anyone),
+    ("ticket_create", Guard::Anyone),
+    ("ttt_00", Guard::InHandler),
+    ("ttt_accept", Guard::Anyone),
+    ("ttt_cancel", Guard::Invoker),
+    ("verify", Guard::Anyone),
+    ("voice_bitrate", Guard::Anyone),
+    ("voice_claim", Guard::InHandler),
+    ("voice_delete", Guard::InHandler),
+    ("voice_kick", Guard::Anyone),
+    ("voice_kick_menu", Guard::InHandler),
+    ("voice_limit", Guard::Anyone),
+    ("voice_password", Guard::Anyone),
+    ("voice_privacy", Guard::Anyone),
+    ("voice_privacy_menu", Guard::InHandler),
+    ("voice_region", Guard::Anyone),
+    ("voice_region_menu", Guard::InHandler),
+    ("voice_rename", Guard::Anyone),
+    ("voice_transfer", Guard::Anyone),
+    ("voice_transfer_menu", Guard::InHandler),
+    ("voice_trust", Guard::Anyone),
+    ("voice_trust_menu", Guard::InHandler),
+    ("watch_guess_open:1", Guard::Anyone),
+    ("watch_party_cancel:1", Guard::InHandler),
+    ("watch_party_join:1", Guard::Anyone),
+    ("watch_party_leave:1", Guard::Anyone),
+];
+
+const MODALS: &[(&str, Guard)] = &[
+    ("create_ticket", Guard::Anyone),
+    ("discover:", Guard::Anyone),
+    ("hosting_spec:game", Guard::Anyone),
+    ("lfg_create", Guard::Anyone),
+    ("lfg_edit", Guard::InHandler),
+    ("palworld_save_upload", Guard::Anyone),
+    ("party:trivia:0000000000000001:answer", Guard::Anyone),
+    ("party:triviaadd", Guard::Staff(StaffLevel::Manager)),
+    ("suggestions_accept", Guard::Staff(StaffLevel::Moderator)),
+    ("suggestions_reject", Guard::Staff(StaffLevel::Moderator)),
+    ("voice_bitrate", Guard::InHandler),
+    ("voice_limit", Guard::InHandler),
+    ("voice_password", Guard::InHandler),
+    ("voice_rename", Guard::InHandler),
+    ("watch_guess_modal:1", Guard::Anyone),
 ];
 
 /// Words that may follow a command with subcommands without naming one.
@@ -533,4 +644,43 @@ async fn every_board_fits_a_button_id() {
     keys.sort_unstable();
 
     assert_eq!(keys, BOARDS);
+}
+
+fn pattern(id: IdMatch) -> String {
+    match id {
+        IdMatch::Exact(id) | IdMatch::Prefix(id) => id.into_owned(),
+    }
+}
+
+#[tokio::test]
+async fn every_button_and_modal_has_the_listed_guard() {
+    let bot = bot().await.unwrap();
+    let mut builder = RegistryBuilder::new();
+    bot.modules.register_all(&mut builder).unwrap();
+    bot.modules.register_shared(&mut builder, &bot.caps).unwrap();
+    let parts = builder.into_parts();
+
+    let mut unlisted = parts
+        .components
+        .values()
+        .map(|component| pattern(component.id_match()))
+        .collect::<BTreeSet<_>>();
+    for &(id, guard) in COMPONENTS {
+        let component = parts.components.lookup(id).expect(id);
+        assert_eq!(component.guard(id), guard, "{id}");
+        unlisted.remove(&pattern(component.id_match()));
+    }
+    assert_eq!(unlisted, BTreeSet::new(), "buttons missing from COMPONENTS");
+
+    let mut unlisted = parts
+        .modals
+        .values()
+        .map(|modal| pattern(modal.id_match()))
+        .collect::<BTreeSet<_>>();
+    for &(id, guard) in MODALS {
+        let modal = parts.modals.lookup(id).expect(id);
+        assert_eq!(modal.guard(id), guard, "{id}");
+        unlisted.remove(&pattern(modal.id_match()));
+    }
+    assert_eq!(unlisted, BTreeSet::new(), "modals missing from MODALS");
 }
