@@ -265,6 +265,7 @@ const COMPONENTS: &[(&str, Guard)] = &[
     ("market_new:sell", Guard::Anyone),
     ("market_not_me:1", Guard::InHandler),
     ("market_pick", Guard::InHandler),
+    ("market_renew:1", Guard::InHandler),
     ("market_report", Guard::Anyone),
     ("market_sold:1", Guard::InHandler),
     ("market_waiting", Guard::InHandler),
