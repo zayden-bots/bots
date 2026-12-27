@@ -38,6 +38,7 @@ leaderboard = { workspace = true }
 levels = { workspace = true }
 lfg = { workspace = true }
 marathon = { workspace = true }
+marketplace = { workspace = true }
 milestones = { workspace = true }
 misc = { workspace = true }
 moderation = { workspace = true }

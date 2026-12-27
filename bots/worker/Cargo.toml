@@ -27,6 +27,7 @@ hosting = { workspace = true }
 jellyfin = { workspace = true }
 levels = { workspace = true }
 marathon = { workspace = true }
+marketplace = { workspace = true }
 patreon = { workspace = true }
 ticket = { workspace = true }
 watch = { workspace = true }

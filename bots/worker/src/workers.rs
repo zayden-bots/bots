@@ -9,6 +9,7 @@ use gambling::GamblingWorker;
 use hosting::HostingWorker;
 use jellyfin::JellyfinWorker;
 use marathon::MarathonWorker;
+use marketplace::MarketWorker;
 use patreon::PatreonWorker;
 use ticket::TicketWorker;
 use watch::WatchWorker;
@@ -32,6 +33,7 @@ pub(crate) fn assemble(
     list.try_add(Destiny2Worker::from_config(cx));
     list.add(GamblingWorker)
         .add(TicketWorker)
+        .add(MarketWorker)
         .add(JellyfinWorker::new(jellyfin.as_ref().map(Arc::clone)))
         .add(WatchWorker::new(jellyfin))
         .add(HostingWorker::from_config(cx))

@@ -21,6 +21,7 @@ use leaderboard::LeaderboardModule;
 use levels::LevelsModule;
 use lfg::LfgModule;
 use marathon::MarathonModule;
+use marketplace::MarketplaceModule;
 use milestones::MilestonesModule;
 use misc::MiscModule;
 use moderation::ModerationModule;
@@ -69,6 +70,7 @@ pub async fn module_list(
         .add(GoldStarModule::new())
         .add(ModerationModule::new())
         .add(HoneypotModule::new())
+        .add(MarketplaceModule::new())
         .add(MiscModule::new())
         .add(ReactionRolesModule::new())
         .add(SuggestionsModule::new())
