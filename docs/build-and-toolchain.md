@@ -20,11 +20,19 @@ Both live in the root `Cargo.toml` and pull in opposite directions.
 The VPS bills on memory, so this trades CPU for resident size. Do not "fix" a
 slow release build by loosening these; the cost is intentional.
 
-Measured 2026-08-15 (32-core dev box, `cargo build --release --bin zayden` from a
-cold `target/`): **3m36s wall, 3.0 GB peak RSS, 23.6 MB stripped binary.** The
-peak is the fat-LTO link step — comfortable on a 16 GB CI runner, so the LTO
-settings are not a CI memory risk. If that ever changes, `lto = "thin"` is the
-knob to reach for, not `codegen-units`.
+Measured 2026-12-27 on 4 cores, with most dependencies already built:
+
+| Binary   | Wall time | Peak RSS | Stripped size |
+| -------- | --------- | -------- | ------------- |
+| `zayden` | 3m04s     | 4.9 GB   | 41.1 MB       |
+| `llama`  | 3m09s     | 5.0 GB   | 41.2 MB       |
+| `maria`  | 1m44s     | 2.5 GB   | 19.0 MB       |
+| `worker` | 1m56s     | 2.5 GB   | 11.6 MB       |
+
+The peak is the fat-LTO link step, which uses one core. CI builds all four in
+one command with `-j 3`, because four links at once need about 15 GB and the
+runner has 16 GB. If a bot outgrows that, lower `-j` first; `lto = "thin"` is
+the next knob to reach for, not `codegen-units`.
 
 These settings shrink the **text segment**, which is only part of resident size.
 The larger lever on runtime RSS is the allocator — glibc's per-thread arenas
@@ -68,7 +76,8 @@ Two dead ends, so nobody re-runs them:
 ## The nightly/stable split
 
 Local development, bacon and tests run on **nightly**, pinned by
-`rust-toolchain.toml`. The Docker release images build on **stable**, set by
+`rust-toolchain.toml`. Release binaries build on **stable**, in CI through
+`RUSTUP_TOOLCHAIN` and in a local `docker build` through
 `ENV RUSTUP_TOOLCHAIN=stable` in every Dockerfile. Two mechanisms keep that
 working, and breaking either one breaks the release build:
 

@@ -4,7 +4,9 @@ on:
     push:
         branches: [main]
         tags: ["v*"]
+        paths-ignore: ["**.md"]
     pull_request:
+        paths-ignore: ["**.md"]
     workflow_call:
     workflow_dispatch:
     schedule:
@@ -27,28 +29,29 @@ env:
     SQLX_OFFLINE: true
 
 jobs:
-    prepare:
-        name: update org crates + warm cache
+    lock:
+        name: update org crates
         runs-on: ubuntu-latest
-        timeout-minutes: 45
+        timeout-minutes: 5
         steps:
             - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-            - run: rustup toolchain install stable --profile minimal --component clippy
             - name: Update org crates
               run: |
                   cargo update schema zayden-app accounts
                   git diff --stat -- Cargo.lock
+            - name: One ref per org repository
+              run: |
+                  repeated="$(sed -nE 's~^source = "git\+(https://github\.com/[^/]+/(schema|platform|modules)(\.git)?([?#][^"]*)?)"$~\1~p' Cargo.lock \
+                    | sort -u | sed -E 's~^.*/([a-z]+)(\.git)?([?#].*)?$~\1~' | sort | uniq -d | xargs)"
+                  if [ -n "$repeated" ]; then
+                    echo "::error::Cargo.lock has more than one version of: $repeated"
+                    exit 1
+                  fi
             - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
               with:
                   name: cargo-lock
                   path: Cargo.lock
                   retention-days: 1
-            - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
-              with:
-                  shared-key: ci
-                  cache-on-failure: true
-            - run: cargo fetch --locked
-            - run: cargo check --workspace --all-targets --locked
 
     fmt:
         name: rustfmt
@@ -63,51 +66,39 @@ jobs:
 
     clippy:
         name: clippy (-D warnings)
-        needs: prepare
+        needs: lock
         runs-on: ubuntu-latest
-        permissions:
-            contents: read
-            actions: write
         timeout-minutes: 30
         steps:
             - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-            - run: rustup toolchain install stable --profile minimal --component clippy
             - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
               with:
                   name: cargo-lock
+            - run: rustup toolchain install stable --profile minimal --component clippy
             - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
               with:
-                  shared-key: ci
-                  save-if: false
+                  save-if: ${{ github.ref == 'refs/heads/main' }}
             - run: cargo clippy --workspace --all-targets --locked -- -D warnings
-            - uses: ./.github/actions/cancel-run
-              if: failure()
 
     test:
         name: test
-        needs: prepare
+        needs: lock
         runs-on: ubuntu-latest
-        permissions:
-            contents: read
-            actions: write
         timeout-minutes: 30
         steps:
             - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-            - run: rustup toolchain install stable --profile minimal
             - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
               with:
                   name: cargo-lock
+            - run: rustup toolchain install stable --profile minimal
             - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
               with:
-                  shared-key: ci
-                  save-if: false
+                  save-if: ${{ github.ref == 'refs/heads/main' }}
             - run: cargo test --workspace --all-targets --locked
-            - uses: ./.github/actions/cancel-run
-              if: failure()
 
     deny:
         name: cargo-deny (licenses + advisories)
-        needs: prepare
+        needs: lock
         runs-on: ubuntu-latest
         timeout-minutes: 10
         steps:
@@ -118,22 +109,50 @@ jobs:
             - uses: EmbarkStudios/cargo-deny-action@bb119f768ea239e765aeaef5769558d4f21213aa # v2.1.5
               with:
                   command: check
-            - run: rustup toolchain install stable --profile minimal
-            - name: One ref per org repository
+
+    build:
+        name: release binaries
+        needs: lock
+        runs-on: ubuntu-latest
+        # The distribution the images run on, so the binaries match its glibc.
+        container: rust:1-slim-trixie
+        timeout-minutes: 60
+        defaults:
+            run:
+                shell: bash
+        steps:
+            - name: Install build dependencies
               run: |
-                  cargo metadata --format-version 1 --locked | jq -e '
-                    [.packages[].source // empty
-                      | select(test("github\\.com/[^/]+/(schema|platform|modules)(\\.git)?([?#]|$)"; "i"))
-                      | sub("#.*$"; "")]
-                    | unique
-                    | group_by(sub("\\?.*$"; "") | ascii_downcase | sub("\\.git$"; ""))
-                    | all(length == 1)'
+                  apt-get update
+                  apt-get install -y --no-install-recommends \
+                      build-essential cmake clang libclang-dev nasm perl \
+                      pkg-config git ca-certificates zstd
+            - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+            - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+              with:
+                  name: cargo-lock
+            - run: rustup toolchain install stable --profile minimal
+            - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
+              with:
+                  save-if: ${{ github.ref == 'refs/heads/main' }}
+            # Linking takes up to 5 GB per bot, so four at once don't fit the runner.
+            - run: cargo build --release --workspace --bins --locked -j 3
+            - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+              with:
+                  name: binaries
+                  path: |
+                      target/release/zayden
+                      target/release/worker
+                      target/release/maria
+                      target/release/llama
+                  if-no-files-found: error
+                  retention-days: 1
 
     images:
         name: ${{ matrix.name }} image
-        needs: [fmt, clippy, deny]
+        needs: [fmt, clippy, test, deny, build]
         runs-on: ubuntu-latest
-        timeout-minutes: 60
+        timeout-minutes: 15
         permissions:
             contents: read
             packages: write
@@ -142,39 +161,23 @@ jobs:
             matrix:
                 include:
                     - name: zayden
-                      bin: zayden
-                      dockerfile: docker/Dockerfile.bot
-                      image: zayden
-                      needs_ytdlp: true
+                      runtime: audio
                     - name: worker
-                      bin: worker
-                      dockerfile: docker/Dockerfile.bot
-                      image: worker
-                      needs_ytdlp: false
+                      runtime: base
                     - name: maria
-                      bin: maria
-                      dockerfile: docker/Dockerfile.bot
-                      image: maria
-                      needs_ytdlp: false
+                      runtime: base
                     - name: llama
-                      bin: llama
-                      dockerfile: docker/Dockerfile.bot
-                      image: llama
-                      needs_ytdlp: true
+                      runtime: audio
 
         steps:
             - name: Checkout
               uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
-            - name: Use updated Cargo.lock
+            - name: Download the binaries
               uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
               with:
-                  name: cargo-lock
-
-            - name: Free up disk space
-              run: |
-                  sudo rm -rf /usr/share/dotnet /opt/ghc /usr/local/lib/android /opt/hostedtoolcache/CodeQL
-                  sudo docker image prune --all --force
+                  name: binaries
+                  path: ${{ runner.temp }}/builder/app/target/release
 
             - name: Set up Docker Buildx
               uses: docker/setup-buildx-action@f87e5991a6d7451dcb8d9637bfbc97413f497069 # v4.4.1
@@ -189,7 +192,7 @@ jobs:
 
             - name: Compute lowercase image ref
               id: img
-              run: echo "ref=ghcr.io/${GITHUB_REPOSITORY_OWNER,,}/${{ matrix.image }}" >> "$GITHUB_OUTPUT"
+              run: echo "ref=ghcr.io/${GITHUB_REPOSITORY_OWNER,,}/${{ matrix.name }}" >> "$GITHUB_OUTPUT"
 
             - name: Docker metadata
               id: meta
@@ -206,7 +209,7 @@ jobs:
 
             - name: Resolve latest yt-dlp release
               id: ytdlp
-              if: matrix.needs_ytdlp
+              if: matrix.runtime == 'audio'
               env:
                   GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
               run: |
@@ -223,12 +226,15 @@ jobs:
               uses: docker/build-push-action@c3c9e263c25d99ce0380d002d59b67737d91b0dc # v7.4.0
               with:
                   context: .
-                  file: ${{ matrix.dockerfile }}
+                  file: docker/Dockerfile.bot
+                  # Stands in for the stage of that name, so nothing is compiled here.
+                  build-contexts: builder=${{ runner.temp }}/builder
                   push: ${{ github.event_name != 'pull_request' }}
                   build-args: |
                       BUILD_SHA=${{ github.sha }}
-                      BIN=${{ matrix.bin }}
-                      ${{ matrix.needs_ytdlp && format('YTDLP_VERSION={0}', steps.ytdlp.outputs.version) || '' }}
+                      BIN=${{ matrix.name }}
+                      RUNTIME=${{ matrix.runtime }}
+                      ${{ matrix.runtime == 'audio' && format('YTDLP_VERSION={0}', steps.ytdlp.outputs.version) || '' }}
                   tags: ${{ steps.meta.outputs.tags }}
                   labels: ${{ steps.meta.outputs.labels }}
                   cache-from: type=registry,ref=${{ steps.img.outputs.ref }}:buildcache

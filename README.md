@@ -133,9 +133,9 @@ command weaker than CI is how drift starts.
 1. Create `bots/<name>/` with its own `Cargo.toml` (`[lints] workspace = true`,
    dependencies as `foo.workspace = true`) and a `[[bin]]` named `<name>`.
    `bots/*` is already a workspace member glob.
-2. Add an entry to the `images` job matrix in `.github/workflows/ci.yml`:
-   `name`, `bin`, `dockerfile: docker/Dockerfile.bot`, `image`, and
-   `needs_ytdlp` if it plays audio.
+2. In `.github/workflows/ci.yml`, add the binary to the files the `build` job
+   uploads and an entry to the `images` job matrix: `name`, and `runtime`, which
+   is `audio` if it uses the `music` module and `base` otherwise.
 
 `docker/Dockerfile.bot` takes `--build-arg BIN=<bin name>` (default `zayden`)
 and installs the binary as `/usr/local/bin/bot`, which is the image entrypoint.
@@ -144,17 +144,17 @@ and installs the binary as `/usr/local/bin/bot`, which is the image entrypoint.
 
 ```bash
 docker build -f docker/Dockerfile.bot -t zayden .
-docker build -f docker/Dockerfile.bot --build-arg BIN=worker -t worker .
+docker build -f docker/Dockerfile.bot --build-arg BIN=worker --build-arg RUNTIME=base -t worker .
 ```
 
 The Dockerfile is a cargo-chef build: dependencies are cooked into a cached
 layer, then the binary is compiled and copied into a `debian:trixie-slim`
-runtime with `ffmpeg`, `yt-dlp` and `deno` that runs as a non-root `zayden`
-user. It builds on **stable** with `SQLX_OFFLINE=true`; `.dockerignore` keeps
-`rust-toolchain.toml` and `.cargo/` out of the context, so anything in the
-manifests must parse on stable cargo. The git dependencies are fetched from
-GitHub during the build. `config.toml`, `.env` and `docs/` are not in the build
-context.
+runtime that runs as a non-root `zayden` user. `RUNTIME=audio` (the default)
+adds `ffmpeg`, `yt-dlp` and `deno`; `RUNTIME=base` leaves them out. It builds on
+**stable** with `SQLX_OFFLINE=true`; `.dockerignore` keeps `rust-toolchain.toml`
+and `.cargo/` out of the context, so anything in the manifests must parse on
+stable cargo. The git dependencies are fetched from GitHub during the build.
+`config.toml`, `.env` and `docs/` are not in the build context.
 
 ## Conventions
 
@@ -188,7 +188,7 @@ codegen backend is not used.
 
 Never give two entries for the same org repo different `branch`/`tag`/`rev`
 values: cargo would treat them as different crates and types would stop
-matching. CI enforces it (step "One ref per org repository" in the `deny` job).
+matching. CI enforces it (step "One ref per org repository" in the `lock` job).
 
 To take an upstream change, push it first, then here:
 
@@ -209,16 +209,27 @@ commit a `Cargo.lock` written while the link is on: run `dev-link.sh off` and
 
 ## CI
 
-`.github/workflows/ci.yml` runs these jobs in parallel: `rustfmt`, workspace
-`clippy`, workspace `test`, and `cargo-deny` (plus the one-ref check above).
-`clippy` and `test` build on **stable** with `--locked`
+`.github/workflows/ci.yml` has a `lock` job, then runs these in parallel:
+`rustfmt` (nightly), workspace `clippy`, workspace `test`, `cargo-deny` and
+`build`. Everything except `rustfmt` builds on **stable**
 (`RUSTUP_TOOLCHAIN=stable` outranks `rust-toolchain.toml`, and `RUSTFLAGS=""`
-clears the nightly-only flags in `.cargo/config.toml`); `rustfmt` runs on
-nightly. `SQLX_OFFLINE=true` is set for every job.
+clears the nightly-only flags in `.cargo/config.toml`). `SQLX_OFFLINE=true` is
+set for every job.
 
-The `images` job builds a release image per matrix entry (`zayden`, `worker`,
-`maria` and `llama`) from `docker/Dockerfile.bot` once `rustfmt`, `clippy` and
-`cargo-deny` pass, and pushes it to GHCR as `ghcr.io/<owner>/<image>` for every
-event except pull requests. Entries with `needs_ytdlp: true` (`zayden`,
-`llama`) get the latest yt-dlp release as `YTDLP_VERSION`; `worker` and `maria`
-set it to `false`.
+The `lock` job runs first and takes seconds: `cargo update schema zayden-app
+accounts` moves the org crates to their newest commits, fails if one org
+repository ends up in the lockfile twice, and hands the result to every other
+job. CI therefore tests what is on the upstream default branches, not the
+commits in the committed `Cargo.lock`.
+
+`build` compiles the release binaries of all bots in one cached
+`rust:1-slim-trixie` container, the distribution the images run on.
+
+`images` starts once every other job has passed. It puts each binary into an
+image with `docker/Dockerfile.bot`, compiling nothing, and pushes it to GHCR as
+`ghcr.io/<owner>/<name>` for every event except pull requests. Entries with
+`runtime: audio` (`zayden`, `llama`) also get `ffmpeg`, `deno` and the latest
+yt-dlp release.
+
+Only runs on `main` save the build caches; pull requests read them. A push that
+changes nothing but Markdown starts no run.
