@@ -20,6 +20,7 @@ use jellyfin::JellyfinModule;
 use leaderboard::LeaderboardModule;
 use levels::LevelsModule;
 use lfg::LfgModule;
+use logging::LoggingModule;
 use marathon::MarathonModule;
 use marketplace::MarketplaceModule;
 use milestones::MilestonesModule;
@@ -69,6 +70,7 @@ pub async fn module_list(
     list.add(GreetingsModule::new())
         .add(GoldStarModule::new())
         .add(ModerationModule::new())
+        .add(LoggingModule::new())
         .add(HoneypotModule::new())
         .add(MarketplaceModule::new())
         .add(MiscModule::new())

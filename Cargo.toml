@@ -166,6 +166,7 @@ leaderboard = { git = "https://github.com/zayden-bots/modules" }
 levels = { git = "https://github.com/zayden-bots/modules" }
 lfg = { git = "https://github.com/zayden-bots/modules" }
 llamad2 = { git = "https://github.com/zayden-bots/modules" }
+logging = { git = "https://github.com/zayden-bots/modules" }
 marathon = { git = "https://github.com/zayden-bots/modules" }
 marketplace = { git = "https://github.com/zayden-bots/modules" }
 milestones = { git = "https://github.com/zayden-bots/modules" }
